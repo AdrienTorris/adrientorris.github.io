@@ -1,0 +1,435 @@
+<!DOCTYPE html><html lang="fr-FR" xml:lang="fr" xmlns="http://www.w3.org/1999/xhtml">
+	<head><meta charset="utf-8" /><script async src="https://www.googletagmanager.com/gtag/js?id=G-F924P8Y6HC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-F924P8Y6HC');
+</script><meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>L'usine logicielle Claude : trois agents, un contrat et le droit d'échouer</title>
+		<link rel="shortcut icon" href="/wwwroot/favicon.ico" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><meta name="language" content="fr" />
+		<meta name="keywords" content="IA,Claude Code,Agents,Usine logicielle,Méthode,Tests,Python" />
+		<meta name="description" content="Comment j'ai organisé Claude Code en chaîne de production (spécifier, construire, vérifier, livrer), et pourquoi ce qui me plaît le plus dans cette usine, c'est qu'elle sait s'arrêter." />
+		<meta name="author" content="Adrien Torris" />
+		<meta name="robots" content="index,follow" />
+		<link rel="alternate" href="https://adrientorris.github.io/fr/ai/usine-logicielle-claude.html" hreflang="fr" />
+		<link rel="alternate" href="https://adrientorris.github.io/ai/claude-software-factory.html" hreflang="en" />
+		<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+		<link href="/wwwroot/css/site.css" rel="stylesheet" />
+		<script src="/wwwroot/js/site.js" defer></script>
+	</head>
+	<body>
+		<div id="main_ctn" class="post_ctn">
+			<a class="skip-link" href="#post_ctn">Aller au contenu</a>
+			<header class="site-header">
+			  <div class="site-header__inner">
+			    <a class="brand" href="/fr/">
+			      <span class="brand__mark" aria-hidden="true">&gt;_</span>
+			      <span><span class="brand__tilde">~/</span>adrien-torris</span>
+			    </a>
+			    <nav class="site-nav" aria-label="Navigation principale">
+			      <a class="site-nav__link" href="/fr/#articles">./articles</a>
+			      <a class="site-nav__link" href="/fr/cv.html">./cv</a>
+			      <a class="site-nav__link" href="/fr/side-projects.html">./side-projects</a>
+			      <div class="site-nav__tools">
+			        <div class="lang-switch">
+			          <span class="lang-switch__label" aria-hidden="true">lang:</span>
+			          <span class="lang-switch__item lang-switch__item--current" aria-current="true"><span class="visually-hidden">Langue actuelle : </span>fr</span>
+			          <a class="lang-switch__item" href="/ai/claude-software-factory.html" lang="en" hreflang="en" title="Read in English">en</a>
+			        </div>
+			        <button class="theme-toggle" type="button" data-theme-toggle data-label-dark="Passer en mode sombre" data-label-light="Passer en mode clair" aria-label="Passer en mode sombre" title="Passer en mode sombre" aria-pressed="false">
+			          <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+			          <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.93 4.93l1.41 1.41"></path><path d="M17.66 17.66l1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M6.34 17.66l-1.41 1.41"></path><path d="M19.07 4.93l-1.41 1.41"></path></svg>
+			        </button>
+			      </div>
+			    </nav>
+			  </div>
+			</header>
+			<div id="arianne_wrapper">
+				<ul>
+					<li><a href="https://adrientorris.github.io/fr/index.html" title="">Accueil</a></li>
+					<li>IA</li>
+					<li class="active"><a href="https://adrientorris.github.io/fr/ai/usine-logicielle-claude.html" title="L'usine logicielle Claude : trois agents, un contrat et le droit d'échouer">L'usine logicielle Claude : trois agents, un contrat et le droit d'échouer</a></li>
+				</ul>
+			</div>
+			<div id="post_ctn" class="md_post">
+				<h1>L'usine logicielle Claude : trois agents, un contrat et le droit d'échouer</h1>
+<p><em>Comment j'ai organisé Claude Code en chaîne de production (spécifier, construire, vérifier, livrer), et pourquoi ce qui me plaît le plus dans cette usine, c'est qu'elle sait s'arrêter.</em></p>
+<h2 id="le-problème-nest-plus-de-faire-écrire-du-code">Le problème n'est plus de faire écrire du code</h2>
+<p>Faire écrire du code à un agent n'est plus vraiment le sujet. Ce qui m'intéresse, c'est tout ce qu'il y a autour : qui décide de ce qu'il faut construire, qui vérifie que c'est bien ce qui a été construit, et surtout qui a le droit de dire « non, ça ne passe pas ».</p>
+<p>Prenons un agent seul, dans un seul contexte. Il spécifie, il code, il écrit ses propres tests, puis il annonce que tout est vert. Il est juge et partie. La qualité du modèle n'y change rien, c'est un problème d'organisation. Dans une équipe, on ne laisse pas l'auteur d'un code en être le seul relecteur. Je ne vois aucune raison de faire autrement avec des agents.</p>
+<p>J'ai donc construit un harnais au-dessus de Claude Code. C'est une usine logicielle multi-agents qui s'installe dans n'importe quel projet. Elle tourne en session interactive comme en CI headless, et elle se met à jour dans les projets déjà équipés. Dans cet article, je décris comment elle est faite, les choix qui la structurent et ce qu'elle m'a appris. J'y raconte aussi le jour où elle a refusé de livrer son propre noyau.</p>
+<h2 id="trois-principes">Trois principes</h2>
+<ol type="1">
+<li><strong>Séparer les rôles et les contextes.</strong> Un agent planifie, un autre construit, un troisième vérifie. Chacun a son propre contexte, et le vérificateur part d'une page blanche.</li>
+<li><strong>La spec est un contrat.</strong> Rien ne se construit sans spécification approuvée. Chaque critère d'acceptation doit pouvoir être vérifié par quelqu'un qui n'a que le dépôt sous les yeux.</li>
+<li><strong>Le code avant la prose.</strong> Tout ce qui ne demande pas de jugement est du code Python testé, pas une consigne dans un prompt : compteurs, lecture des verdicts, fusion de fichiers, conditions d'arrêt.</li>
+</ol>
+<p>La suite de l'article développe ces trois idées.</p>
+<h2 id="vue-densemble">Vue d'ensemble</h2>
+<p>Le point d'entrée est un skill, <code>/factory-run</code>, exécuté par la session principale. Cette session ne fait qu'orchestrer : son prompt lui interdit d'écrire elle-même du code ou une spec. Elle délègue le travail à trois sous-agents et tient les <em>gates</em>, c'est-à-dire les points où une décision humaine peut être demandée.</p>
+<pre><code class="nohighlight">/factory-run &quot;ajouter l&#39;export CSV des rapports&quot;
+        │
+        ▼
+┌──────────────────┐
+│ factory-planner  │  lecture seule : Read, Glob, Grep
+└────────┬─────────┘
+         │ brouillon de spec + questions ouvertes
+         ▼
+  [gate questions] [gate approbation]   ← moi, Product Owner
+         │
+         │ specs/SPEC-*.md — Status: APPROVED
+         ▼
+┌──────────────────┐
+│ factory-builder  │◄───────────────┐  contexte neuf, tous les outils
+└────────┬─────────┘                │
+         │ code + tests, build vert │  issues (3 itérations max)
+         ▼                          │
+┌──────────────────┐                │
+│ factory-verifier │────────────────┘  contexte vierge, ne modifie rien
+└────────┬─────────┘  CHANGES_REQUESTED
+         │ APPROVED + tests_passed
+         ▼
+  [gate livraison] → commit sur factory/&lt;slug&gt; → /ship-pr</code></pre>
+<p>L'installation passe par le système de plugins de Claude Code :</p>
+<pre><code class="nohighlight">claude plugin marketplace add &lt;url-du-dépôt&gt;</code></pre>
+<pre><code class="nohighlight">claude plugin install harness@harness</code></pre>
+<p>Ensuite, dans le projet à équiper :</p>
+<pre><code class="nohighlight">/software-factory</code></pre>
+<p>Le skill détecte la stack (C#, Python, Node, C, Docker, Ansible…). Il lit les manifestes pour trouver les vraies commandes de build, de test et de lint, sans jamais en inventer. Puis il génère :</p>
+<div class="table_wrapper"><table>
+<thead>
+<tr class="header">
+<th>Fichier généré</th>
+<th>Rôle</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>.claude/agents/factory-planner.md</code></td>
+<td>Analyse le besoin et le code, rédige la spec (lecture seule)</td>
+</tr>
+<tr class="even">
+<td><code>.claude/agents/factory-builder.md</code></td>
+<td>Implémente strictement la spec approuvée, build vert exigé</td>
+</tr>
+<tr class="odd">
+<td><code>.claude/agents/factory-verifier.md</code></td>
+<td>Vérification adversariale, verdict JSON, ne modifie jamais rien</td>
+</tr>
+<tr class="even">
+<td><code>.claude/skills/factory-run/SKILL.md</code></td>
+<td>L'orchestrateur</td>
+</tr>
+<tr class="odd">
+<td><code>ci/factory.sh</code>, <code>ci/factory.ps1</code></td>
+<td>Point d'entrée CI headless</td>
+</tr>
+<tr class="even">
+<td><code>.claude/settings.json</code></td>
+<td>Règles <code>permissions.deny</code> et hooks (fusionnés, jamais écrasés)</td>
+</tr>
+<tr class="odd">
+<td><code>.vscode/tasks.json</code></td>
+<td>Tâches VS Code (fusionnées)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Un détail que j'aime bien : les règles <code>permissions.deny</code> dépendent de la stack. Sur un projet .NET, <code>Read(./**/bin/**)</code> et <code>Read(./**/obj/**)</code> sont refusés d'office. Les agents ne dépensent donc pas de tokens à lire des artefacts de build.</p>
+<p>En CI, le même cycle tourne sans interface :</p>
+<pre><code class="nohighlight">ci/factory.sh specs/SPEC-export-csv.md</code></pre>
+<p>Le script refuse toute spec qui ne porte pas <code>Status: APPROVED</code>, car un cycle CI exige une spec validée par le Product Owner. Il lance ensuite <code>claude -p "/factory-run '&lt;spec&gt;'" --output-format json --max-turns 100</code> en <code>--permission-mode acceptEdits</code>, avec une liste blanche d'outils. L'option <code>--yolo</code> passe en <code>--dangerously-skip-permissions</code> ; je la réserve à un runner jetable.</p>
+<h2 id="trois-agents-trois-contrats">Trois agents, trois contrats</h2>
+<div class="table_wrapper"><table>
+<thead>
+<tr class="header">
+<th>Agent</th>
+<th>Outils</th>
+<th>Contexte</th>
+<th>Interdits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Planner</td>
+<td><code>Read</code>, <code>Glob</code>, <code>Grep</code></td>
+<td>Le besoin et le code existant</td>
+<td>Inventer une exigence, modifier un fichier, proposer une implémentation détaillée</td>
+</tr>
+<tr class="even">
+<td>Builder</td>
+<td>Tous</td>
+<td>Neuf ; la spec fait autorité</td>
+<td>Élargir le périmètre ; désactiver, supprimer ou assouplir un test ; commiter, <code>git add</code>, <code>git stash</code>, changer de branche</td>
+</tr>
+<tr class="odd">
+<td>Verifier</td>
+<td><code>Read</code>, <code>Glob</code>, <code>Grep</code>, <code>Bash</code></td>
+<td>Vierge, indépendant du Builder</td>
+<td>Modifier un fichier ; approuver sans avoir lancé les tests ; approuver un fichier qu'il n'a pas lu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trois de ces choix méritent une explication.</p>
+<p><strong>Le Planner s'occupe du <em>quoi</em> et du <em>comment on vérifie</em>, jamais du <em>comment on fait</em>.</strong> S'il proposait une implémentation, le Builder la suivrait au lieu de lire le code. Et tout ce que le besoin ne tranche pas va dans une section <em>Open questions</em>, au lieu d'être décidé en douce.</p>
+<p><strong>Le Builder conçoit et code dans le même contexte.</strong> J'aurais pu séparer un « architecte » et un « développeur ». Je ne l'ai pas fait, parce que couper la conception de l'implémentation crée surtout des incohérences au passage de relais. Séparer les contextes n'a d'intérêt que là où cela crée une indépendance de jugement : entre celui qui construit et celui qui vérifie.</p>
+<p><strong>Le Verifier n'a pas le droit de survoler.</strong> Une règle de son prompt vise directement les approbations à l'aveugle. Si le lot est trop gros pour être relu en entier, le Verifier ne peut pas répondre <code>APPROVED</code>. Il doit répondre <code>CHANGES_REQUESTED</code> avec l'issue « batch too large to verify ». Un Verifier qui n'a pas lu n'a rien vérifié.</p>
+<h2 id="la-spec-comme-contrat">La spec comme contrat</h2>
+<p>Voici à quoi ressemble une spec produite par le Planner. C'est un exemple illustratif sur un projet .NET :</p>
+<pre><code class="nohighlight">Status: PROPOSED
+Blocking questions: none
+Files scope: src/Reporting/**, tests/Reporting.Tests/**
+Priority: 2
+
+# SPEC — Export CSV des rapports
+
+## Context
+Les rapports ne sont consultables qu&#39;à l&#39;écran (`ReportService`).
+
+## Scope
+Un exporteur CSV pour `MonthlyReport`, exposé par `ReportController`.
+
+## Acceptance criteria
+- [ ] AC1 — `GET /reports/{id}/csv` répond `text/csv` ; vérifié par le test
+      `ReportControllerTests.Csv_ReturnsCsvContentType` (`dotnet test`).
+- [ ] AC2 — un champ contenant le séparateur, un guillemet ou un saut de ligne
+      est entouré de guillemets ; test `ReportCsvExporterTests.Export_QuotesSpecialFields`.
+
+## Out of scope
+Export Excel, export planifié.
+
+## Risks
+Rapports volumineux : l&#39;export doit être écrit en flux, pas en mémoire.
+
+## Open questions
+- Q1 — Séparateur : `;` (Excel en locale FR) ou `,` ?
+  Default: `;`, cohérent avec les imports existants.</code></pre>
+<p>Le haut du fichier est un en-tête machine, lu par le noyau :</p>
+<ul>
+<li><code>Status:</code> suit un cycle de vie contrôlé. Une spec <code>PROPOSED</code> devient <code>APPROVED</code> ou <code>BLOCKED</code>, une spec <code>APPROVED</code> ne peut devenir que <code>DELIVERED</code>.</li>
+<li><code>Blocking questions:</code>, <code>Files scope:</code>, <code>Depends on:</code> et <code>Priority:</code> complètent l'en-tête.</li>
+</ul>
+<p>Le reste suit des règles strictes. Chaque critère d'acceptation doit être <strong>objectivement vérifiable</strong> : un fichier à un chemin précis, un test nommé qui passe, ou un comportement observable pour une entrée donnée. « Le code est propre » est explicitement banni.</p>
+<p>Les questions ouvertes sont classées. Une question est <strong>bloquante</strong> quand la construction ne peut pas commencer sans réponse et qu'aucune option par défaut n'est défendable. Dans tous les autres cas, la question doit porter une ligne <code>Default:</code> justifiée. C'est cette distinction qui rend l'autonomie possible, on y revient plus bas.</p>
+<p>Enfin, <code>Files scope:</code> n'est pas décoratif : pendant la construction, un hook le fait respecter.</p>
+<h2 id="le-verifier-ou-lart-de-ne-pas-croire-sur-parole">Le Verifier, ou l'art de ne pas croire sur parole</h2>
+<p>Le Verifier termine sa réponse par un unique bloc JSON :</p>
+<pre><code class="json">{&quot;verdict&quot;: &quot;CHANGES_REQUESTED&quot;, &quot;tests_passed&quot;: true, &quot;issues&quot;: [{&quot;file&quot;: &quot;src/Reporting/ReportCsvExporter.cs&quot;, &quot;severity&quot;: &quot;major&quot;, &quot;description&quot;: &quot;Un saut de ligne dans un champ n&#39;est pas protégé : la ligne CSV est coupée en deux.&quot;}]}</code></pre>
+<p>Ce n'est pas l'orchestrateur qui lit ce bloc, c'est du Python. Le bloc doit clore la réponse. Le verdict doit appartenir à un ensemble fermé, <code>tests_passed</code> doit être un vrai booléen, et chaque issue doit porter une sévérité <code>critical</code>, <code>major</code> ou <code>minor</code>. Si un texte suit le bloc, la sortie est inexploitable, et une sortie inexploitable est traitée comme un agent mort.</p>
+<p>Le cycle ne réussit que si le verdict est <code>APPROVED</code> <strong>et</strong> que <code>tests_passed</code> vaut <code>true</code>. Voici un extrait simplifié de la machine à états (<code>hcore/factory.py</code>) :</p>
+<pre><code class="nohighlight">if parsed[&quot;verdict&quot;] == &quot;APPROVED&quot; and parsed[&quot;tests_passed&quot;] is True:
+    state[&quot;status&quot;] = &quot;success&quot;
+    return {&quot;action&quot;: &quot;success&quot;, &quot;iteration&quot;: iteration, &quot;tests_passed&quot;: True}, log
+if counters.cap_reached(iteration, state[&quot;max_iterations&quot;]):
+    state[&quot;status&quot;] = &quot;failed&quot;
+    return {&quot;action&quot;: &quot;fail&quot;, &quot;iteration&quot;: iteration,
+            &quot;reason&quot;: &quot;%d iterations without approval: explicit failure&quot; % iteration,
+            &quot;issues&quot;: parsed[&quot;issues&quot;]}, log
+state[&quot;iteration&quot;] = iteration + 1
+state[&quot;expect&quot;] = BUILDER
+return {&quot;action&quot;: &quot;fix&quot;, &quot;iteration&quot;: iteration + 1, &quot;issues&quot;: parsed[&quot;issues&quot;]}, log</code></pre>
+<p>Trois règles encadrent la boucle :</p>
+<ul>
+<li><strong>Trois itérations au maximum.</strong> Après la troisième sans approbation, le cycle échoue explicitement et publie les issues restantes. Pas de quatrième tentative silencieuse, pas d'élargissement du périmètre « pour que ça passe », jamais d'approbation par épuisement.</li>
+<li><strong>Un agent mort est relancé une seule fois</strong>, sans consommer d'itération. S'il échoue une deuxième fois, le cycle échoue explicitement.</li>
+<li><strong>Un Verifier muet n'est pas un Verifier satisfait.</strong> Le prompt de l'orchestrateur le dit sans détour : « Un cycle qui livre du code non vérifié parce que son vérificateur est tombé est pire qu'un cycle qui échoue. »</li>
+</ul>
+<p>Cette dernière règle est le cœur du système. Dans un pipeline d'agents, le mode de défaillance le plus dangereux n'est pas le mauvais verdict, c'est le verdict absent pris pour un feu vert. Une erreur d'API, une connexion coupée ou une sortie qui ne finit pas par un JSON produisent le même silence qu'un « rien à signaler ». Un orchestrateur optimiste transforme ce silence en feu vert.</p>
+<h2 id="le-code-avant-la-prose">Le code avant la prose</h2>
+<p>Dans la première version, mes skills étaient de longs prompts Markdown. Avant de refondre, j'ai fait un inventaire, et il a été instructif :</p>
+<ul>
+<li>la règle « agent mort » existait en <strong>sept</strong> copies ;</li>
+<li>la détection de stack existait en <strong>six</strong> copies, avec des listes de marqueurs divergentes ;</li>
+<li><strong>onze</strong> points de décision humaine avaient <strong>quatre</strong> comportements headless différents ;</li>
+<li>le <code>factory-run</code> généré dans le dépôt lui-même avait dérivé de son modèle. Il avait perdu précisément la règle du « Verifier muet ».</li>
+</ul>
+<p>Un prompt n'est pas une source de vérité. On le copie, on le retouche, on le résume, et il dérive. Toutes les règles déterministes sont donc passées dans <code>skills/_core/</code> : du Python standard (3.9 ou plus), sans aucune dépendance, exposé par une seule CLI, <code>harness.py</code>. Cette CLI est copiée dans chaque projet équipé, sous <code>.claude/harness/</code>. Les prompts ne gardent que le jugement : le rôle, le périmètre, les interdits et le format attendu. L'objectif était chiffré : chaque skill rebranché devait perdre au moins un tiers de ses lignes sans perdre une seule règle.</p>
+<p>Dans le prompt de l'orchestrateur, <code>H</code> désigne <code>python .claude/harness/harness.py</code>. Le dialogue avec le noyau ressemble à ceci :</p>
+<pre><code class="nohighlight">H factory-run start --arguments-file .harness/runs/factory-run-arguments.txt</code></pre>
+<pre><code class="nohighlight">H factory-run record --run &lt;run&gt; --agent factory-verifier --output .harness/runs/verifier-1.md --duration-ms 84000 --tokens 41000</code></pre>
+<pre><code class="json">{&quot;action&quot;: &quot;fix&quot;, &quot;iteration&quot;: 2, &quot;tests_passed&quot;: true, &quot;issues&quot;: [&quot;…&quot;]}</code></pre>
+<p>Chaque commande renvoie un objet JSON dont le champ <code>action</code> dicte la suite, et le prompt l'énonce clairement : ne jamais sauter un appel, ne jamais décider à la place du noyau. Le LLM ne compte pas les itérations, il lit <code>action</code>.</p>
+<p>Un deuxième principe est né d'un vrai bug, raconté plus bas. Aucun texte que je ne maîtrise pas ne passe par une ligne de commande shell : ni le besoin, ni une sortie d'agent, ni un corps de PR. Ce texte est écrit dans un fichier sous <code>.harness/runs/</code> par l'outil Write, puis transmis par son chemin. Le noyau supprime le fichier dès qu'il l'a lu. Des backticks, un <code>$()</code> ou une apostrophe dans un besoin ou un finding n'ont rien d'exotique : il y en a dans presque tous les messages techniques.</p>
+<p>Enfin, chaque cycle tient un journal, <code>.harness/runs/factory-run-&lt;horodatage&gt;.jsonl</code>. Pour chaque étape, il consigne l'agent, le modèle, la durée, l'itération, le verdict et les tokens quand ils sont disponibles. Ce sont des faits, sans interprétation. Une mesure manquante est notée <code>null</code> et signalée, sans jamais bloquer le cycle. Je me suis fixé tôt une règle : mesurer avant d'étendre.</p>
+<h2 id="autonomie--gate-ou-auto">Autonomie : <code>gate</code> ou <code>auto</code></h2>
+<p>Ma première version demandait trop de validations humaines, et les skills s'interdisaient de s'enchaîner. Dans la v2, l'autonomie est une politique déclarée : la clé <code>autonomy</code> de <code>.claude/harness.json</code> vaut <code>gate</code> ou <code>auto</code>, et l'option <code>--autonomy</code> la surcharge pour une exécution.</p>
+<p>Chaque gate est typée :</p>
+<ul>
+<li><strong>(a)</strong> décision irréversible ou coûteuse ;</li>
+<li><strong>(b)</strong> décision de goût ou de priorité ;</li>
+<li><strong>(c)</strong> simple confirmation.</li>
+</ul>
+<p>En <code>gate</code>, tout est demandé. En <code>auto</code>, les gates (b) et (c) prennent leur valeur par défaut et <strong>journalisent</strong> la décision. Chaque défaut est justifié en une ligne dans un catalogue. Les gates (a), elles, sont évaluées sur leur condition d'arrêt. Quelques exemples de défauts :</p>
+<ul>
+<li>pour les questions ouvertes, le <code>Default:</code> déclaré par le Planner ;</li>
+<li>pour l'approbation de la spec, « approuvé », puisqu'une question bloquante aurait déjà bloqué la spec ;</li>
+<li>pour la livraison, « livrer et lancer <code>ship-pr</code> ».</li>
+</ul>
+<p>En <code>auto</code>, je n'approuve donc plus chaque spec : la protection s'est déplacée. Si le Planner déclare une question bloquante (un champ explicite de l'en-tête, pas une impression), la spec passe en <code>BLOCKED</code> et le cycle s'arrête proprement. J'ajoute ma réponse dans la spec sur une ligne <code>Answer:</code>, puis <code>/factory-run specs/SPEC-x.md</code> reprend le cycle.</p>
+<p>Même en <code>auto</code>, la boucle s'arrête dans ces cas :</p>
+<ul>
+<li>spec bloquée ;</li>
+<li>trois itérations sans approbation ;</li>
+<li>agent mort deux fois ;</li>
+<li>dérive de périmètre répétée ;</li>
+<li>opération destructive ;</li>
+<li>secret touché ;</li>
+<li>processus enfant en échec ;</li>
+<li>gate sans valeur par défaut ;</li>
+<li>profil de projet ambigu.</li>
+</ul>
+<p>Chaque arrêt écrit un fichier <code>.harness/runs/STOP-&lt;horodatage&gt;.md</code> de 40 lignes au plus, lisible en trente secondes. Il émet aussi un événement dans le journal et sort avec le code 1. Le gabarit est volontairement sec :</p>
+<pre><code class="nohighlight"># STOP — {{skill}} — {{kind}}
+
+## Where
+- skill, phase, run, spec, branch, worktree
+
+## Why
+{{why}}
+
+## To resume
+{{steps}}
+
+## Command
+{{command}}</code></pre>
+<p>Une fois un run arrêté, toute commande ultérieure sur ce run est refusée. Et le dépôt du harnais reste lui-même en <code>gate</code> : le harnais ne se modifie pas lui-même en autonomie.</p>
+<h2 id="des-garde-fous-qui-ne-sont-pas-des-consignes">Des garde-fous qui ne sont pas des consignes</h2>
+<p>Une règle écrite dans un prompt reste un vœu. Un hook est une garantie, ou presque. <code>/software-factory</code> installe des hooks en Python standard dans <code>.claude/settings.json</code>, par fusion additive : mes propres hooks et mes commentaires sont conservés.</p>
+<ul>
+<li><strong>Le filet Bash/PowerShell</strong> est permanent et s'applique quelle que soit la politique. Il bloque cinq catégories : <code>push --force</code>, suppression de branche, réécriture d'historique, destruction de travail non commité et suppression de fichiers hors artefacts générés. Il découpe les commandes sur <code>;</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>|</code> et <code>&amp;</code>, et descend dans <code>$( )</code>, les backticks, <code>bash -c</code>, <code>sudo</code>, <code>env</code> ou <code>xargs</code>. Il assume ses limites dans son propre code : <em>« a net, not a proof »</em>. <code>eval</code>, les variables et les alias ne sont pas analysés. Quand il bloque, son message m'invite à lancer la commande moi-même dans un terminal si elle est voulue.</li>
+<li><strong>Le périmètre pendant <code>/factory-run</code></strong> : une écriture hors du <code>Files scope</code> de la spec est bloquée par un code de sortie 2 et un message. L'agent reçoit le message et continue. À la deuxième dérive dans le même cycle, le cycle s'arrête.</li>
+<li><strong>Le périmètre pendant <code>/ship-pr</code></strong> : les éditions sont limitées aux fichiers de <code>git diff --name-only origin/&lt;cible&gt;...HEAD</code>.</li>
+<li><strong>Le linter</strong> : si le projet en configure un, un hook <code>PostToolUse</code> le lance après chaque écriture, sans jamais bloquer.</li>
+</ul>
+<p>Un hook de périmètre permanent bloquerait mes propres éditions. Ces hooks ne sont donc actifs que pendant un cycle. En début de cycle, l'orchestrateur écrit un marqueur <code>.harness/runs/active/&lt;session_id&gt;.json</code>, et il le retire à la fin. Un marqueur dont le run n'est plus actif, ou qui a plus de douze heures, est ignoré.</p>
+<p>Enfin, une erreur interne dans un hook laisse passer l'action et le signale. Un garde-fou bogué ne doit jamais bloquer la session.</p>
+<h2 id="au-delà-dun-cycle">Au-delà d'un cycle</h2>
+<p><strong><code>/ship-pr &lt;cible&gt;</code></strong> prend en charge la vie complète d'une pull request :</p>
+<ol type="1">
+<li>Il vérifie les prérequis, puis crée la PR ou reprend celle qui existe.</li>
+<li>Il enchaîne jusqu'à trois rondes de revue. À chaque ronde, trois relecteurs en lecture seule travaillent en parallèle : logique et cas limites, régressions et sites d'appel, cohérence du diff.</li>
+<li>Chaque finding est validé par un mini-agent adversarial avant d'être posté en commentaire inline.</li>
+<li>Les corrections sont commitées, à raison d'un commit par ronde, sans jamais d'<code>amend</code> ni de <code>push --force</code>.</li>
+<li>Chaque thread reçoit une réponse avec le hash du correctif, puis il est résolu.</li>
+</ol>
+<p>Le prompt de chaque relecteur contient mot pour mot la phrase <em>« Zero findings is a normal and acceptable answer »</em> : c'est l'antidote au finding inventé pour remplir un quota. Un relecteur mort deux fois laisse son thème « non couvert », et un thème non couvert bloque le merge.</p>
+<p>En <code>auto</code>, le merge se fait sans question si cinq conditions sont réunies :</p>
+<ul>
+<li>aucun finding validé restant ;</li>
+<li>tous les threads résolus ;</li>
+<li>CI verte, s'il y en a une ;</li>
+<li>branche cible non protégée ;</li>
+<li>aucun conflit.</li>
+</ul>
+<p>La décision est postée en commentaire <strong>avant</strong> le merge. Si une seule condition est fausse, la PR reste ouverte et la raison est écrite dans le commentaire.</p>
+<p><strong><code>/factory-queue run</code></strong> dépile les specs dans l'ordre topologique de <code>Depends on:</code>, puis selon <code>Priority:</code>. Chaque spec part dans un processus enfant headless (<code>claude -p "/factory-run &lt;spec&gt; --ship &lt;cible&gt;"</code>) avec un contexte neuf, et sa PR est mergée avant la suivante. Aucun état supplémentaire n'est nécessaire : tout se déduit de <code>Status:</code>, de git et des journaux.</p>
+<p><strong><code>/factory-batch specs/SPEC-*.md --parallel 3</code></strong> construit plusieurs specs en parallèle : 2 par défaut, 4 au maximum. Chaque spec a son propre worktree git, créé par le harnais sous <code>&lt;dépôt&gt;.harness-wt/</code>. Les livraisons se font ensuite une par une : rebase, <code>ship-pr</code>, merge, nettoyage. Un conflit non trivial arrête le lot et conserve le worktree.</p>
+<p>Le harnais ne touche jamais à mes propres worktrees. Il n'agit que sur un chemin à la fois présent dans son registre <strong>et</strong> listé par <code>git worktree list --porcelain</code>, avec la branche enregistrée. Il ne lance jamais <code>prune</code>, <code>remove --force</code> ni <code>move</code>.</p>
+<p><strong><code>/audit</code></strong> referme la boucle :</p>
+<ol type="1">
+<li>Il lance un auditeur en lecture seule par lentille : hygiène, portabilité, injection, contrôle d'accès, maintenabilité…</li>
+<li>Chaque finding est validé de façon adversariale, puis les findings sont priorisés.</li>
+<li>Il produit un <code>AUDIT.md</code> unique, et des specs au format de l'usine, prêtes pour <code>/factory-queue run</code>.</li>
+</ol>
+<h2 id="profils-tampon-et-mises-à-jour">Profils, tampon et mises à jour</h2>
+<p>Le logiciel n'est pas le seul cas d'usage. Un <strong>profil</strong> est un dossier de données, sans code : un <code>profile.json</code> et des fragments Markdown qui décrivent les rôles, les lentilles d'audit, l'orchestrateur et les critères de détection. Deux profils sont livrés :</p>
+<ul>
+<li><code>software</code>, l'usine décrite dans cet article ;</li>
+<li><code>research</code>, un laboratoire de recherche en IA avec un directeur de recherche, des experts neurosciences et mathématiques, un Builder et un Verifier.</li>
+</ul>
+<p>Ajouter un profil revient à ajouter un dossier, et <code>harness.py profile validate</code> le contrôle. À l'installation, un agent éclaireur en lecture seule, sur un modèle économique, collecte des indices. Le noyau vérifie ces preuves et calcule un score. Une proposition nette est retenue d'office en <code>auto</code>, une proposition ambiguë arrête l'installation.</p>
+<p>Le modèle de chaque rôle se règle dans <code>.claude/models.json</code>. Par exemple :</p>
+<pre><code class="json">{
+  &quot;factory.planner&quot;: &quot;opus&quot;,
+  &quot;factory.builder&quot;: &quot;sonnet&quot;,
+  &quot;factory.verifier&quot;: &quot;opus&quot;
+}</code></pre>
+<p>Les valeurs possibles sont <code>inherit</code>, <code>opus</code>, <code>sonnet</code>, <code>haiku</code>, <code>fable</code> ou un identifiant <code>claude-*</code> complet. On peut surcharger un rôle pour un seul cycle avec <code>--models "factory.verifier=opus"</code>. Un rôle ou une valeur inconnus produisent une erreur explicite, jamais un repli silencieux.</p>
+<p>Pour les mises à jour, chaque fichier généré commence par un en-tête de version, suivi de <strong>blocs délimités</strong> : <code>harness.frontmatter</code>, <code>harness.body</code>, <code>harness.profile.&lt;nom&gt;</code> et <code>harness.ci</code>. Tout ce qui est hors bloc m'appartient. Un tampon, <code>.claude/harness.json</code>, enregistre la version, les profils actifs, la politique d'autonomie et l'empreinte des blocs.</p>
+<p><code>/software-factory --upgrade</code> procède ainsi :</p>
+<ul>
+<li>il ne régénère que les blocs ;</li>
+<li>il affiche le diff complet ;</li>
+<li>il applique tout ou rien, avec une sauvegarde ;</li>
+<li>il est idempotent : relancé sans changement, il produit un diff vide ;</li>
+<li>il refuse un projet installé par une version plus récente du harnais.</li>
+</ul>
+<p><code>/harness-doctor --scan ~/projets</code> affiche une ligne par projet équipé, avec la version installée et le retard.</p>
+<h2 id="tester-un-harnais-dagents">Tester un harnais d'agents</h2>
+<p>Comment tester un système dont une partie des composants sont des LLM ? En testant tout ce qui n'en est pas.</p>
+<ul>
+<li><strong>Le noyau</strong> : 789 tests unitaires en <code>unittest</code> standard au moment où j'écris ces lignes.</li>
+<li><strong>Les scénarios de bout en bout</strong> (<code>ci/test-harness.sh</code>) rejouent, dans des dossiers temporaires et sur des projets jouets, la séquence d'appels au noyau prescrite par les skills. Les agents sont simulés par des sorties figées, mais le Verifier lance les <strong>vrais</strong> tests du projet jouet. <code>gh</code> est remplacé par une imitation qui s'appuie sur un dépôt bare local. Des shims placés en tête du <code>PATH</code> comptent tout appel au vrai <code>gh</code> ou au vrai <code>claude</code>, et le compteur doit rester à zéro.</li>
+<li><strong>Les scénarios couverts</strong> : installation à neuf, mise à jour d'un projet installé à l'ancienne avec ses personnalisations préservées, cycle complet en <code>auto</code>, arrêt propre à la troisième itération, merge automatique et ses refus, hook qui bloque hors du diff, entre autres.</li>
+<li><strong>Le mode <code>--live</code></strong> lance le vrai <code>claude -p</code>, borné par <code>--max-turns</code> et une liste blanche d'outils, avec des assertions structurelles uniquement. Il ne tourne jamais par défaut, puisqu'il consomme l'abonnement.</li>
+</ul>
+<p>Pourquoi pas <code>claude plugin eval</code> ? Parce que ses correcteurs n'exécutent pas de commande shell, alors qu'ici chaque résultat attendu est un état observable : un code de sortie, le contenu exact d'un fichier, l'état de git ou un journal. L'outil reste intéressant pour des évaluations jugées par LLM, comme la qualité d'une spec.</p>
+<h2 id="le-jour-où-lusine-a-refusé-de-livrer-son-propre-noyau">Le jour où l'usine a refusé de livrer son propre noyau</h2>
+<p>La v2 a été construite par l'usine elle-même. La feuille de route a été découpée en specs, et chaque incrément a suivi le même chemin : un cycle <code>/factory-run</code>, une branche, un diff montré, mon accord, puis le merge.</p>
+<p>Le premier incrément comprenait le noyau Python, le journal et le rebranchement de <code>software-factory</code> et de <code>ship-pr</code>. Il s'est terminé en <strong>échec explicite</strong> après trois itérations. Pourtant, les dix-huit critères d'acceptation passaient, 133 tests étaient verts et <code>tests_passed</code> valait <code>true</code>. Les deux premières itérations avaient déjà fait corriger dix-huit défauts. Le Verifier répondait quand même <code>CHANGES_REQUESTED</code>, avec deux défauts majeurs :</p>
+<ol type="1">
+<li><strong>Aucun verrou sur le fichier d'état d'un run.</strong> Des appels concurrents de relecteurs et de validateurs perdaient des mises à jour. Sur huit essais, sept produisaient des collisions d'identifiants et huit perdaient un thème de revue. Sous Windows, certains levaient une <code>PermissionError</code> sur <code>os.replace</code>. La conséquence possible : un verdict appliqué au mauvais finding, puis posté sur la PR.</li>
+<li><strong>Un message de commit qui passait par le shell.</strong> Le résumé de ronde de <code>ship-pr</code>, tiré des findings, était passé entre guillemets doubles sur une ligne de commande. Un backtick ou un <code>$()</code> dans un finding aurait été exécuté. Le commit <code>fix(review)</code> aurait alors été corrompu sans retour possible, puisque l'<code>amend</code> est interdit.</li>
+</ol>
+<p>C'est exactement le cas pour lequel j'ai construit cette usine : critères verts, tests verts, et pourtant un défaut que seul quelqu'un qui cherche à casser trouve. Le Builder avait fait son travail, puisque la spec ne parlait pas de concurrence. Le Verifier, lui, cherchait à casser. Et la boucle a fait ce qu'elle devait faire : pas de quatrième tentative, pas d'approbation complaisante, mais un échec explicite, avec les issues, et la décision qui me revient.</p>
+<p>Deux correctifs en sont sortis :</p>
+<ul>
+<li>un verrou exclusif au niveau du système d'exploitation par run (<code>fcntl.flock</code> ou <code>msvcrt.locking</code>, libéré par l'OS si son détenteur meurt), avec un test qui lance 4 relecteurs puis 12 validateurs en sous-processus parallèles ;</li>
+<li>la généralisation des fichiers de transit pour tout texte non maîtrisé.</li>
+</ul>
+<p>J'ai retenu deux autres leçons, plus prosaïques :</p>
+<ul>
+<li><code>claude plugin validate</code> a refusé le nom <code>claude-skills</code>, car un plugin tiers ne peut pas avoir un nom qui commence par <code>claude-</code>. D'où le nom <code>harness</code>.</li>
+<li>Le cache des plugins est indexé par <code>version</code>. Si l'on modifie les skills sans incrémenter la version, <code>claude plugin update</code> répond <em>« already at the latest version »</em>. Une garde en CI échoue désormais quand <code>skills/</code> change sans incrément de version.</li>
+</ul>
+<h2 id="limites">Limites</h2>
+<ul>
+<li><strong>Le coût.</strong> Un cycle mobilise au moins trois agents et jusqu'à trois itérations Build/Verify, puis les relecteurs et validateurs de <code>ship-pr</code>. Pour corriger une faute de frappe, c'est disproportionné. Le Planner doit rester proportionné (un besoin trivial tient en une vingtaine de lignes), mais toute la chaîne tourne quand même.</li>
+<li><strong>Le filet n'est pas une preuve.</strong> Le garde-fou Bash le dit lui-même.</li>
+<li><strong>La spec borne la vérification.</strong> Un critère flou produit une vérification floue. Le Planner a des contraintes, mais le Product Owner, c'est moi.</li>
+<li><strong>Le mode <code>auto</code> déplace l'effort, il ne le supprime pas.</strong> Je ne valide plus chaque étape, mais chaque décision automatique est journalisée. Lire les journaux et les fichiers <code>STOP</code> fait désormais partie de mon travail.</li>
+</ul>
+<h2 id="ce-que-je-garderais-si-je-repartais-de-zéro">Ce que je garderais si je repartais de zéro</h2>
+<ul>
+<li>L'indépendance de jugement ne paie que là où elle compte : entre construire et vérifier.</li>
+<li>Une spec aux critères testables est la seule interface raisonnable entre un humain et une chaîne d'agents.</li>
+<li>Tout ce qui est déterministe doit être du code.</li>
+<li>Un échec explicite vaut mieux qu'un succès silencieux.</li>
+</ul>
+<p>Une usine qui sait s'arrêter vaut mieux qu'une usine qui livre toujours.</p>
+				<div id="crdny">posté le 29/11/2026</div>
+				<div id="tags_wrapper">
+					<ul>
+						<li>IA</li>
+						<li>Claude Code</li>
+						<li>Agents</li>
+						<li>Usine logicielle</li>
+						<li>Méthode</li>
+						<li>Tests</li>
+						<li>Python</li>
+					</ul>
+				</div>
+			</div>
+			<footer class="site-footer">
+			  <div class="site-footer__inner">
+			    <span>© 2026 Adrien Torris</span>
+			    <div class="icon-links">
+			      <a class="icon-link" href="https://www.linkedin.com/in/adrientorris/" aria-label="LinkedIn" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+			      <a class="icon-link" href="https://stackoverflow.com/users/4428633/adrientorris" aria-label="Stack Overflow" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14v7h15v-7"></path><path d="M7.5 17.5h8"></path><path d="M8 13.6l7.8 1.6"></path><path d="M9.3 9.7l7.2 3.4"></path><path d="M11.6 6.1l6.1 5"></path><path d="M15 3l4.5 6.6"></path></svg></a>
+			      <a class="icon-link" href="https://twitter.com/AdrienTorris" aria-label="Twitter" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+			      <a class="icon-link" href="https://github.com/AdrienTorris" aria-label="GitHub" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+			    </div>
+			  </div>
+			</footer>
+		</div>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.2/jquery.min.js" type="text/javascript"></script>
+		<script src="/wwwroot/js/Infra.js" type="text/javascript"></script>
+		<script type="text/javascript" src="/wwwroot/lib/highlight/highlight.pack.js"></script>
+		<script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+	</body>
+</html>
