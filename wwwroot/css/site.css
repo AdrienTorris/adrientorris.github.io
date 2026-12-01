@@ -45,6 +45,7 @@
   --so-bg: #FFF1E6;  --so-fg: #C2410C;
   --tw-bg: #E6F6FB;  --tw-fg: #0E7490;
   --gh-bg: #F1ECFE;  --gh-fg: #6D28D9;
+  --ig-bg: #FDECF4;  --ig-fg: #BE185D;
 
   --radius: 12px;
   --gutter: clamp(16px, 4vw, 48px);
@@ -91,6 +92,7 @@
   --so-bg: rgba(251, 146, 60, 0.14);  --so-fg: #FDBA74;
   --tw-bg: rgba(34, 211, 238, 0.12);  --tw-fg: #67E8F9;
   --gh-bg: rgba(167, 139, 250, 0.16); --gh-fg: #C4B5FD;
+  --ig-bg: rgba(244, 114, 182, 0.14); --ig-fg: #F9A8D4;
 }
 
 /* --------------------------------------------------------------------------
@@ -463,6 +465,7 @@ a.lang-switch__item:hover { border-color: var(--accent); color: var(--accent); }
 .link-row__icon--stackoverflow { background: var(--so-bg); color: var(--so-fg); }
 .link-row__icon--twitter { background: var(--tw-bg); color: var(--tw-fg); }
 .link-row__icon--github { background: var(--gh-bg); color: var(--gh-fg); }
+.link-row__icon--instagram { background: var(--ig-bg); color: var(--ig-fg); }
 .link-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
 .link-row__name { font-weight: 600; }
 .link-row__handle { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
