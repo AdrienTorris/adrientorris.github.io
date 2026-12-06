@@ -1,0 +1,325 @@
+<!DOCTYPE html><html lang="fr-FR" xml:lang="fr" xmlns="http://www.w3.org/1999/xhtml">
+	<head><meta charset="utf-8" /><script async src="https://www.googletagmanager.com/gtag/js?id=G-F924P8Y6HC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-F924P8Y6HC');
+</script><meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Les nouveautés de .NET 11 : ce que je retiens</title>
+		<link rel="shortcut icon" href="/wwwroot/favicon.ico" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><meta name="language" content="fr" />
+		<meta name="keywords" content=".NET,.NET 11,C#,ASP.NET Core,EF Core,Runtime,Performance" />
+		<meta name="description" content="Async géré par le runtime, une CLI qui démarre en natif, des unions dans System.Text.Json, Zstandard un peu partout et EF Core qui fait de la recherche vectorielle : mon tour d'horizon de .NET 11, trié par ce qui va vraiment changer le quotidien d'un développeur .NET." />
+		<meta name="author" content="Adrien Torris" />
+		<meta name="robots" content="index,follow" />
+		<link rel="alternate" href="https://adrientorris.github.io/fr/dotnet/nouveautes-dotnet-11.html" hreflang="fr" />
+		<link rel="alternate" href="https://adrientorris.github.io/dotnet/whats-new-in-dotnet-11.html" hreflang="en" />
+		<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+		<link href="/wwwroot/css/site.css" rel="stylesheet" />
+		<script src="/wwwroot/js/site.js" defer></script>
+	</head>
+	<body>
+		<div id="main_ctn" class="post_ctn">
+			<a class="skip-link" href="#post_ctn">Aller au contenu</a>
+			<header class="site-header">
+			  <div class="site-header__inner">
+			    <a class="brand" href="/fr/">
+			      <span class="brand__mark" aria-hidden="true">&gt;_</span>
+			      <span><span class="brand__tilde">~/</span>adrien-torris</span>
+			    </a>
+			    <nav class="site-nav" aria-label="Navigation principale">
+			      <a class="site-nav__link" href="/fr/#articles">./articles</a>
+			      <a class="site-nav__link" href="/fr/cv.html">./cv</a>
+			      <a class="site-nav__link" href="/fr/side-projects.html">./side-projects</a>
+			      <div class="site-nav__tools">
+			        <div class="lang-switch">
+			          <span class="lang-switch__label" aria-hidden="true">lang:</span>
+			          <span class="lang-switch__item lang-switch__item--current" aria-current="true"><span class="visually-hidden">Langue actuelle : </span>fr</span>
+			          <a class="lang-switch__item" href="/dotnet/whats-new-in-dotnet-11.html" lang="en" hreflang="en" title="Read in English">en</a>
+			        </div>
+			        <button class="theme-toggle" type="button" data-theme-toggle data-label-dark="Passer en mode sombre" data-label-light="Passer en mode clair" aria-label="Passer en mode sombre" title="Passer en mode sombre" aria-pressed="false">
+			          <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+			          <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.93 4.93l1.41 1.41"></path><path d="M17.66 17.66l1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M6.34 17.66l-1.41 1.41"></path><path d="M19.07 4.93l-1.41 1.41"></path></svg>
+			        </button>
+			      </div>
+			    </nav>
+			  </div>
+			</header>
+			<div id="arianne_wrapper">
+				<ul>
+					<li><a href="https://adrientorris.github.io/fr/index.html" title="">Accueil</a></li>
+					<li>.NET</li>
+					<li class="active"><a href="https://adrientorris.github.io/fr/dotnet/nouveautes-dotnet-11.html" title="Les nouveautés de .NET 11 : ce que je retiens">Les nouveautés de .NET 11 : ce que je retiens</a></li>
+				</ul>
+			</div>
+			<div id="post_ctn" class="md_post">
+				<h1>Les nouveautés de .NET 11 : ce que je retiens</h1>
+<p><em>Async géré par le runtime, une CLI qui démarre en natif, des unions dans System.Text.Json, Zstandard un peu partout et EF Core qui fait de la recherche vectorielle : mon tour d'horizon de .NET 11, trié par ce qui va vraiment changer le quotidien d'un développeur .NET.</em></p>
+<p>.NET 11 est disponible. C'est une version STS : si vous êtes en production sur .NET 10 (LTS), rien ne presse. Mais cette version contient beaucoup de choses qui valent le détour, et quelques changements de comportement à connaître avant de migrer.</p>
+<p>Les notes de version de Microsoft sont très complètes (et très longues). J'ai fait le tri : voici ce qui me paraît important, par couche, avec à la fin la liste des points à vérifier avant une migration. Les nouveautés du langage C# 15 (unions, hiérarchies fermées, <code>break</code> étiquetés…) ont droit à <a href="https://adrientorris.github.io/fr/csharp/nouveautes-csharp-15.html">leur propre article</a>.</p>
+<h2 id="le-runtime--lasync-passe-du-compilateur-au-runtime">Le runtime : l'async passe du compilateur au runtime</h2>
+<p>C'est le changement de fond de cette version. Jusqu'ici, chaque méthode <code>async</code> était transformée par le compilateur C# en machine à états. Avec <strong>Runtime Async</strong>, c'est le runtime qui gère la suspension et la reprise des méthodes asynchrones.</p>
+<p>Deux choses ont changé dans .NET 11 :</p>
+<ul>
+<li>les bibliothèques du runtime sont elles-mêmes compilées en runtime async : elles ne contiennent plus de machines à états générées par le compilateur. Les bibliothèques du framework partagé d'ASP.NET Core aussi. Une application qui cible <code>net11.0</code> en profite donc sans rien changer, dès qu'elle appelle ces bibliothèques ;</li>
+<li>pour votre propre code, il n'est plus nécessaire d'activer les fonctionnalités en préversion (<code>EnablePreviewFeatures</code>). L'activation se fait par projet :</li>
+</ul>
+<pre><code class="xml">&lt;PropertyGroup&gt;
+  &lt;Features&gt;runtime-async=on&lt;/Features&gt;
+&lt;/PropertyGroup&gt;</code></pre>
+<p>Pour désactiver la fonctionnalité sur un projet, la propriété est <code>&lt;UseRuntimeAsync&gt;false&lt;/UseRuntimeAsync&gt;</code>. Les anciennes variables d'environnement <code>DOTNET_RuntimeAsync</code> ont été supprimées.</p>
+<h3 id="des-piles-dappels-enfin-lisibles">Des piles d'appels enfin lisibles</h3>
+<p>L'effet le plus visible concerne les piles d'appels observées en cours d'exécution : celles que voient le débogueur, les profileurs ou un <code>new StackTrace()</code>. Microsoft prend l'exemple de trois méthodes asynchrones imbriquées, <code>OuterAsync</code> → <code>MiddleAsync</code> → <code>InnerAsync</code>. Sans runtime async, la pile affichée depuis <code>InnerAsync</code> fait 13 lignes, dont la moitié pour l'infrastructure de la machine à états (<code>AsyncMethodBuilderCore.Start</code>…). Avec runtime async, elle n'en fait plus que 5 :</p>
+<pre><code class="nohighlight">   at Program.&lt;&lt;Main&gt;$&gt;g__InnerAsync|0_2() in Program.cs:line 24
+   at Program.&lt;&lt;Main&gt;$&gt;g__MiddleAsync|0_1() in Program.cs:line 14
+   at Program.&lt;&lt;Main&gt;$&gt;g__OuterAsync|0_0() in Program.cs:line 8
+   at Program.&lt;Main&gt;$(String[] args) in Program.cs:line 3
+   at Program.&lt;Main&gt;(String[] args)</code></pre>
+<p>Les piles des exceptions attrapées dans un <code>catch</code> étaient déjà nettoyées ; le gain concerne tout ce qui inspecte la pile en direct. Les points d'arrêt se posent aussi correctement dans les méthodes async, et le pas à pas traverse les <code>await</code> sans passer par le code généré.</p>
+<h3 id="et-des-gains-de-performance">Et des gains de performance</h3>
+<p>Runtime Async fonctionne avec NativeAOT et ReadyToRun, et vient avec une série d'optimisations :</p>
+<ul>
+<li>les continuations ne capturent plus l'<code>ExecutionContext</code> quand il n'y a rien à restaurer (pas d'<code>AsyncLocal&lt;T&gt;</code> en jeu). Cela profite à <code>Task</code>, <code>Task&lt;T&gt;</code>, <code>ValueTask</code> et <code>ValueTask&lt;T&gt;</code> ;</li>
+<li>les méthodes async passent par la compilation hiérarchisée (tiering) et sont optimisées une fois « chaudes » ;</li>
+<li>le JIT reconnaît <code>Task.FromResult</code>, <code>Task.CompletedTask</code> ou <code>ValueTask.FromResult</code> et les intègre dans des chemins plus rapides ;</li>
+<li>les objets de continuation sont davantage réutilisés, ce qui réduit les allocations dans le code très asynchrone.</li>
+</ul>
+<p>Je passe mes journées dans du code asynchrone : des agents qui reçoivent des messages MQTT, attendent des E/S et en publient d'autres. C'est exactement le genre de changement que j'ai envie de mesurer sur un vrai service, plutôt que de le croire sur parole.</p>
+<h2 id="configuration-matérielle-minimale-relevée">Configuration matérielle minimale relevée</h2>
+<p>À lire avant de migrer une machine un peu ancienne : .NET 11 exige des jeux d'instructions plus récents.</p>
+<ul>
+<li><strong>x86/x64</strong> : la base passe de x86-64-v1 à <strong>x86-64-v2</strong> sur les trois OS (POPCNT, SSE4.1, SSE4.2…). C'est ce qu'exige déjà Windows 11 ; les dernières puces concernées ont quitté le support d'Intel et d'AMD vers 2013. Les images ReadyToRun ciblent désormais x86-64-v3 (AVX2, BMI, FMA…) sur Windows et Linux.</li>
+<li><strong>Arm64</strong> : rien ne change pour Apple ni pour le minimum Linux. Un <strong>Raspberry Pi</strong> qui ne fournit qu'AdvSimd reste supporté (et ça, ça me rassure). Sur Windows Arm64, le jeu d'instructions LSE devient obligatoire.</li>
+</ul>
+<p>Sur un processeur trop ancien, l'application ne démarre plus et affiche un message indiquant qu'il manque des jeux d'instructions de base.</p>
+<h2 id="jit-et-performances">JIT et performances</h2>
+<p>Comme à chaque version, une longue liste d'optimisations du JIT, que vous récupérez sans toucher à votre code. Parmi celles que je retiens :</p>
+<ul>
+<li>plus d'éliminations de vérifications de bornes, par exemple après un test <code>!span.IsEmpty</code> ou sur <code>values[^1]</code> ;</li>
+<li>la dévirtualisation des méthodes virtuelles génériques et des méthodes d'interface par défaut des interfaces génériques ;</li>
+<li>l'évaluation à la compilation de <code>string.Equals</code> et <code>SequenceEqual</code> quand les deux opérandes sont des constantes connues après inlining ;</li>
+<li><code>Math.BigMul</code> génère une seule instruction <code>MUL</code> sur x64 ;</li>
+<li><code>Comparer&lt;T&gt;.Default</code> et <code>EqualityComparer&lt;T&gt;.Default</code> sont spécialisés dans les images ReadyToRun, avec jusqu'à 20× d'amélioration sur les opérations de collections qui s'appuient dessus ;</li>
+<li>NativeAOT route les appels d'interface via un assistant de répartition partagé : binaires plus petits et meilleur débit ;</li>
+<li>sur Linux, <code>Guid.NewGuid()</code> utilise l'appel système <code>getrandom()</code>, pour environ 12 % de débit en plus.</li>
+</ul>
+<h2 id="un-rapport-de-plantage-écrit-par-le-processus-lui-même">Un rapport de plantage écrit par le processus lui-même</h2>
+<p>Une nouveauté discrète mais précieuse pour qui exploite des applications sur des machines lointaines : un mécanisme de <strong>rapport de plantage interne au processus</strong>. Avant de s'arrêter, le processus écrit lui-même la pile managée, la liste des modules et l'état du runtime à un emplacement prédéfini. Jusqu'ici, ces informations étaient collectées par un moniteur externe, qui ne voit pas tout.</p>
+<p>Venue des plateformes mobiles, la fonctionnalité est maintenant disponible sur Linux et macOS : <code>DOTNET_EnableCrashReport=1</code> (ou <code>DOTNET_EnableCrashReportOnly=1</code>) quand les minidumps ne sont pas activés.</p>
+<h2 id="les-bibliothèques">Les bibliothèques</h2>
+<h3 id="process-devient-enfin-agréable-à-utiliser"><code>Process</code> devient enfin agréable à utiliser</h3>
+<p>Qui n'a jamais câblé <code>OutputDataReceived</code> et <code>ErrorDataReceived</code> à la main pour récupérer la sortie d'un <code>git</code> ou d'un script ? .NET 11 ajoute des méthodes « tout-en-un » :</p>
+<pre><code class="csharp">// One-shot capture: stdout and stderr together, plus exit code.
+ProcessTextOutput result = await Process.RunAndCaptureTextAsync(
+    &quot;git&quot;, [&quot;status&quot;, &quot;--porcelain&quot;]);
+
+Console.WriteLine(result.StandardOutput);
+Console.WriteLine($&quot;Exit code: {result.ExitStatus.ExitCode}&quot;);</code></pre>
+<p>L'API s'étoffe aussi pour les cas avancés : <code>Process.StartAndForget</code> pour lancer sans attendre, <code>ProcessStartInfo.StartSuspended</code> pour démarrer un processus suspendu (Windows et macOS), <code>Process.TryGetProcessById</code> qui ne lève plus d'exception, et l'envoi de signaux POSIX avec un statut de sortie qui distingue une fin normale d'un arrêt par signal :</p>
+<pre><code class="csharp">if (OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
+{
+    using Process process = Process.Start(&quot;sleep&quot;, &quot;30&quot;)!;
+    process.Signal(PosixSignal.SIGTERM);
+    ProcessExitStatus status = await process.WaitForExitStatusAsync();
+    Console.WriteLine(status);
+}</code></pre>
+<h3 id="systemtextjson--unions-json-lines-et-polymorphisme-déduit">System.Text.Json : unions, JSON Lines et polymorphisme déduit</h3>
+<p>System.Text.Json suit les nouveautés de C# 15. Les <strong>types union</strong> se sérialisent directement, sans enveloppe ni discriminateur <code>$type</code> : c'est la valeur du cas actif qui est écrite.</p>
+<pre><code class="csharp">public union Reading(int, string);
+
+Reading reading = new(&quot;hello&quot;);
+string json = JsonSerializer.Serialize(reading);
+Reading copy = JsonSerializer.Deserialize&lt;Reading&gt;(json);
+Console.WriteLine(json); // &quot;hello&quot;
+Console.WriteLine(copy.Value); // hello</code></pre>
+<p>À la désérialisation, le cas est choisi d'après le type du jeton JSON (nombre, chaîne, objet…). Quand deux cas sont des objets, <code>[JsonUnion]</code> avec <code>JsonUnionTypeStructuralClassifier</code> les distingue par leurs noms de propriétés.</p>
+<p>Pour les <strong>hiérarchies fermées</strong> (<code>closed</code>, autre nouveauté de C# 15), le sérialiseur peut déduire seul les types dérivés, sans liste de <code>[JsonDerivedType]</code> à maintenir :</p>
+<pre><code class="csharp">[JsonPolymorphic(InferClosedTypePolymorphism = true)]
+closed record Shape;
+record Circle(double Radius) : Shape;
+record Square(double Length) : Shape;</code></pre>
+<p>Autres ajouts notables :</p>
+<ul>
+<li>la sortie <strong>JSON Lines</strong> : <code>JsonSerializer.SerializeAsyncEnumerable(..., topLevelValues: true)</code> écrit une valeur par ligne, en streaming ;</li>
+<li>une politique de nommage <code>JsonNamingPolicy.PascalCase</code>, et <code>[JsonNamingPolicy]</code> / <code>[JsonIgnore]</code> applicables au niveau d'un type ;</li>
+<li><code>options.GetTypeInfo&lt;T&gt;()</code>, qui retourne un <code>JsonTypeInfo&lt;T&gt;</code> sans cast manuel.</li>
+</ul>
+<h3 id="zstandard-et-les-archives">Zstandard et les archives</h3>
+<p>Zstandard rejoint officiellement <code>System.IO.Compression</code> (<code>ZstandardStream</code>, <code>ZstandardEncoder</code>), aux côtés de GZip et Brotli. Côté ZIP, deux changements : la <strong>somme de contrôle CRC32 est désormais vérifiée</strong> à la lecture (une archive corrompue lève une <code>InvalidDataException</code> au lieu de passer silencieusement) et les entrées protégées par mot de passe sont prises en charge. Deflate, ZLib et GZip gagnent aussi des encodeurs et décodeurs basés sur des <code>Span&lt;byte&gt;</code>, sans <code>Stream</code>.</p>
+<h3 id="linq--fulljoin-et-des-jointures-qui-retournent-des-tuples">LINQ : <code>FullJoin</code> et des jointures qui retournent des tuples</h3>
+<p>Après <code>LeftJoin</code> et <code>RightJoin</code>, LINQ ajoute <code>FullJoin</code>, et des surcharges de <code>Join</code> et <code>GroupJoin</code> qui retournent directement des tuples, sans sélecteur de résultat :</p>
+<pre><code class="csharp">var products = new[] { (Id: 1, Name: &quot;Laptop&quot;), (Id: 2, Name: &quot;Mouse&quot;) };
+var orders = new[] { (ProductId: 1, Qty: 3), (ProductId: 1, Qty: 1) };
+
+var result = products.Join(orders, p =&gt; p.Id, o =&gt; o.ProductId);
+foreach (var (product, order) in result)
+    Console.WriteLine($&quot;{product.Name}: qty={order.Qty}&quot;);
+// Laptop: qty=3
+// Laptop: qty=1</code></pre>
+<p>Ces API existent sur <code>Enumerable</code>, <code>Queryable</code> et <code>AsyncEnumerable</code>, et EF Core 11 traduit <code>FullJoin</code> en <code>FULL JOIN</code> (voir plus bas).</p>
+<h3 id="validation-asynchrone-avec-dataannotations">Validation asynchrone avec DataAnnotations</h3>
+<p>Une règle de validation qui doit interroger une base ou une API n'a plus besoin de bloquer un thread. On hérite d'<code>AsyncValidationAttribute</code> et on redéfinit <code>IsValidAsync</code> :</p>
+<pre><code class="csharp">public sealed class ValidVatNumberAttribute : AsyncValidationAttribute
+{
+    protected override ValidationResult? IsValid(object? value, ValidationContext context) =&gt;
+        throw new InvalidOperationException(&quot;Validate this attribute with IsValidAsync.&quot;);
+
+    protected override async Task&lt;ValidationResult?&gt; IsValidAsync(
+        object? value, ValidationContext context, CancellationToken cancellationToken)
+    {
+        var registry = context.GetRequiredService&lt;IVatRegistry&gt;();
+        return await registry.IsRegisteredAsync((string?)value, cancellationToken)
+            ? ValidationResult.Success
+            : new ValidationResult(&quot;That VAT number isn&#39;t registered with the tax authority.&quot;);
+    }
+}</code></pre>
+<p>La validation se lance avec <code>Validator.ValidateObjectAsync</code>, et <code>IAsyncValidatableObject</code> couvre les règles qui portent sur tout l'objet. Côté options, <code>IAsyncStartupValidator</code> permet d'échouer au démarrage quand une option qui demande une vérification réseau est mal configurée.</p>
+<h3 id="et-une-poignée-dapi-bien-pratiques">Et une poignée d'API bien pratiques</h3>
+<ul>
+<li><code>EqualityComparer&lt;T&gt;.Create</code>, pour créer un comparateur à partir d'un sélecteur de clé :</li>
+</ul>
+<pre><code class="csharp">var byName = EqualityComparer&lt;(string Name, int Age)&gt;.Create(p =&gt; p.Name);
+
+var people = new HashSet&lt;(string Name, int Age)&gt;(byName)
+{
+    (&quot;Alice&quot;, 30),
+    (&quot;Bob&quot;, 25),
+    (&quot;Alice&quot;, 40), // Duplicate by name — not added
+};
+Console.WriteLine(people.Count); // 2</code></pre>
+<ul>
+<li><code>Random.Shared.NextInteger&lt;T&gt;()</code> et <code>NextBinaryFloat&lt;T&gt;()</code>, génériques sur tous les types numériques ;</li>
+<li><code>StringStream</code>, <code>ReadOnlyMemoryStream</code>, <code>WritableMemoryStream</code> et <code>ReadOnlySequenceStream</code>, pour passer des données en mémoire à une API qui attend un <code>Stream</code>, sans copie ;</li>
+<li>les types décimaux IEEE 754 <code>Decimal32</code>, <code>Decimal64</code> et <code>Decimal128</code>, et un <code>Complex&lt;T&gt;</code> générique ;</li>
+<li><code>X25519DiffieHellman</code> pour l'échange de clés X25519, et des API expérimentales ML-KEM et HPKE (post-quantique) ;</li>
+<li>des métriques OpenTelemetry intégrées pour <code>MemoryCache</code> (<code>TrackStatistics = true</code>) ;</li>
+<li>une API typée de résolution DNS (<code>DnsResolver</code>) sur Windows, Linux et macOS.</li>
+</ul>
+<h2 id="le-sdk-et-la-cli">Le SDK et la CLI</h2>
+<h3 id="une-cli-qui-démarre-en-natif">Une CLI qui démarre en natif</h3>
+<p>La commande <code>dotnet</code> utilise désormais par défaut un hôte compilé en <strong>NativeAOT</strong>. Les commandes qui n'ont pas besoin du runtime managé (<code>dotnet --version</code>, <code>--info</code>, <code>--help</code> de chaque commande, <code>dotnet sln list</code>…) s'exécutent en natif. Surtout, les outils et commandes externes comme <code>dotnet ef</code> ou <code>dotnet dev-certs</code> sont lancés depuis ce chemin natif, ce qui évite les 600 à 700 ms de démarrage de la CLI managée. On peut revenir en arrière avec <code>DOTNET_CLI_ENABLEAOT=false</code>.</p>
+<p>Le <strong>serveur MSBuild</strong> est aussi activé par défaut : un processus MSBuild reste actif entre deux commandes, ce qui accélère les <code>build</code> et <code>test</code> répétés.</p>
+<h3 id="les-applications-basées-sur-un-fichier-grandissent">Les applications basées sur un fichier grandissent</h3>
+<p>Les applications d'un seul fichier (<code>dotnet run app.cs</code>) peuvent maintenant être réparties sur plusieurs fichiers avec <code>#:include</code>, qui accepte aussi des DLL déjà compilées :</p>
+<pre><code class="csharp">#:include helpers.cs
+#:include models/customer.cs
+
+Console.WriteLine(Helpers.FormatOutput(new Customer()));</code></pre>
+<p><code>dotnet format app.cs</code> fonctionne aussi, et <code>dotnet user-jwts create --file app.cs</code> génère des JWT de développement pour ces applications.</p>
+<h3 id="petites-choses-du-quotidien">Petites choses du quotidien</h3>
+<ul>
+<li><code>dotnet run -e ASPNETCORE_ENVIRONMENT=Development</code> passe des variables d'environnement sans toucher au shell ni aux profils de lancement ;</li>
+<li><code>dotnet sln</code> sait créer et modifier des filtres de solution (<code>.slnf</code>) ;</li>
+<li><code>dotnet watch</code> s'intègre aux hôtes Aspire, relance l'application après un plantage et sait choisir un appareil pour les projets MAUI ;</li>
+<li>le SDK est plus léger sur Linux et macOS grâce à la déduplication des assemblies : l'archive linux-x64 passe de 230 à 189 Mo ;</li>
+<li><code>dotnet nuget add source --min-publish-age-hours 24</code> impose un âge minimal aux versions de packages sélectionnées automatiquement. C'est une protection simple contre les packages compromis publiés à la va-vite.</li>
+</ul>
+<h3 id="dotnet-test-passe-un-cap"><code>dotnet test</code> passe un cap</h3>
+<p>Via Microsoft Testing Platform, <code>dotnet test</code> gagne des options qui s'appliquent à toute l'exécution :</p>
+<pre><code class="nohighlight">dotnet test --timeout 90s
+dotnet test --maximum-failed-tests 5</code></pre>
+<p>On trouve aussi <code>--results-directory-layout per-module</code> pour ne plus écraser les rapports en multi-projets, le support des projets de traversée (<code>dotnet test dirs.proj</code>), l'affichage en direct des tests en cours, et des modèles xUnit v3 et NUnit sur Microsoft Testing Platform (<code>dotnet new xunit --xunit-version v3</code>).</p>
+<h3 id="conteneurs">Conteneurs</h3>
+<p>La publication de conteneurs du SDK sait produire des images multi-architectures avec <strong>Podman</strong>, privilégie les moteurs natifs (<code>wslc</code> sur Windows, <code>container</code> sur macOS) et produit des images reproductibles quand on fixe <code>SOURCE_DATE_EPOCH</code> :</p>
+<pre><code class="nohighlight">dotnet publish /t:PublishContainer \
+  -p:ContainerRegistry=registry.example.com \
+  -p:SOURCE_DATE_EPOCH=&quot;$(git log -1 --pretty=%ct)&quot;</code></pre>
+<h2 id="aspnet-core">ASP.NET Core</h2>
+<ul>
+<li><strong>Types union</strong> : partout où System.Text.Json est utilisé (corps JSON des API minimales et de MVC, SignalR, interop Blazor). OpenAPI les décrit avec un schéma <code>anyOf</code>.</li>
+</ul>
+<pre><code class="csharp">public union UnionIntString(int, string);
+
+app.MapGet(&quot;/value&quot;, () =&gt; new UnionIntString(42));</code></pre>
+<ul>
+<li><strong>Validation asynchrone dans les API minimales</strong> : avec <code>builder.Services.AddValidation()</code>, les <code>AsyncValidationAttribute</code> et <code>IAsyncValidatableObject</code> s'exécutent avant le point de terminaison. La localisation des messages de validation est intégrée.</li>
+<li><strong>OpenAPI 3.2 par défaut</strong>. Si un outil ne le supporte pas encore, on revient à la 3.1 via <code>options.OpenApiVersion</code> dans <code>AddOpenApi</code>. Les Server-Sent Events (<code>TypedResults.ServerSentEvents</code>) sont décrits avec le nouveau <code>itemSchema</code>.</li>
+<li><strong>Zstandard</strong> pour la compression des réponses et la décompression des requêtes, activé par défaut dans les middlewares existants.</li>
+<li><strong>Traces OpenTelemetry natives</strong> : l'activité du serveur HTTP porte directement les attributs de convention sémantique (<code>http.request.method</code>, <code>url.path</code>…). Il suffit de s'abonner à la source <code>Microsoft.AspNetCore</code>, sans package d'instrumentation.</li>
+<li><strong><code>[ShortCircuit]</code></strong> sur un contrôleur ou un point de terminaison, pour répondre juste après le routage (health check, <code>robots.txt</code>).</li>
+<li><strong>Identity</strong> utilise <code>TimeProvider</code>, ce qui rend testables l'expiration des jetons ou les durées de verrouillage.</li>
+<li><strong>Kestrel</strong> ne lève plus d'exception pour chaque requête HTTP/1.1 mal formée : de 20 à 40 % de débit en plus face au trafic malveillant ou aux scans de ports.</li>
+<li>Le modèle <strong><code>dotnet new mcpserver</code></strong> est fourni avec le SDK, pour créer un serveur MCP en C#.</li>
+<li><strong>Blazor</strong> : validation côté client en SSR statique, <code>IHostedService</code> dans Blazor WebAssembly, pause de circuit demandée par le serveur (pratique pour les déploiements) et des composants expérimentaux pour les interfaces d'agents IA (<code>Microsoft.AspNetCore.Components.AI</code>).</li>
+</ul>
+<h2 id="ef-core-11">EF Core 11</h2>
+<p>EF Core 11 nécessite .NET 11 (pas de .NET Framework, pas de .NET 10). Au programme :</p>
+<ul>
+<li>les types complexes et les colonnes JSON sur les entités en héritage TPT et TPC ;</li>
+<li><code>FullJoin</code> traduit en <code>FULL JOIN</code> ;</li>
+<li><code>MaxByAsync</code> et <code>MinByAsync</code> :</li>
+</ul>
+<pre><code class="csharp">var blogWithMostPosts = await context.Blogs.MaxByAsync(b =&gt; b.Posts.Count());</code></pre>
+<ul>
+<li>la recherche vectorielle approximative de SQL Server 2025 (expérimentale) : index vectoriels via les migrations (<code>HasVectorIndex</code>) et <code>VectorSearch(...).Take(5).WithApproximate()</code> ;</li>
+<li>les colonnes vectorielles (<code>SqlVector&lt;T&gt;</code>) <strong>ne sont plus chargées par défaut</strong> lors de la matérialisation des entités, pour éviter de transférer des centaines de flottants inutiles. Une projection explicite les charge toujours ;</li>
+<li><code>JSON_CONTAINS</code> et les index JSON sur SQL Server, du SQL plus propre (jointures one-to-one élaguées, casts inutiles supprimés) ;</li>
+<li>côté outillage, <code>dotnet ef database update InitialCreate --add</code> crée et applique une migration en une seule commande, et <code>dotnet ef migrations remove --offline</code> fonctionne sans connexion à la base.</li>
+</ul>
+<h2 id="avant-de-migrer--les-points-à-vérifier">Avant de migrer : les points à vérifier</h2>
+<p>Voici les changements qui peuvent surprendre lors d'une montée de version :</p>
+<ol type="1">
+<li><strong>Le matériel minimal</strong> : x86-64-v2, et LSE sur Windows Arm64.</li>
+<li><strong>Les conversions entre <code>decimal</code>, <code>double</code> et <code>BigInteger</code></strong> sont désormais correctement arrondies. Un même calcul peut donner des derniers chiffres différents, sans option pour revenir à l'ancien comportement. Exemple donné par Microsoft : convertir le littéral <code>double</code> <code>1.23</code> en <code>decimal</code> conserve maintenant la valeur binaire exacte au lieu de produire <code>1.23</code>. Utilisez un littéral <code>1.23m</code> quand vous voulez un décimal.</li>
+<li><strong>ZIP</strong> : les archives corrompues lèvent désormais une <code>InvalidDataException</code> (vérification du CRC32).</li>
+<li><strong><code>DeflateStream</code> et <code>GZipStream</code></strong> écrivent toujours un en-tête et un pied de page, même sans données : un flux vide n'est plus vide.</li>
+<li><strong>EF Core</strong> : les colonnes vectorielles ne sont plus dans les <code>SELECT</code> des entités.</li>
+<li><strong>OpenAPI</strong> : les documents générés passent en 3.2.</li>
+<li><strong>Runtime async</strong> dans les bibliothèques du framework : si vous constatez une différence de comportement (piles d'exceptions, flux d'<code>AsyncLocal</code>), c'est une piste à garder en tête.</li>
+<li><strong>iOS et tvOS</strong> : le verrouillage consultatif des fichiers est désactivé par défaut, <code>FileShare</code> n'y est donc plus appliqué.</li>
+</ol>
+<h2 id="ce-que-je-retiens">Ce que je retiens</h2>
+<p>Si je ne devais garder que cinq nouveautés :</p>
+<ol type="1">
+<li><strong>Runtime async</strong> : un changement profond, sans rien à réécrire, qui rend les piles d'appels lisibles et allège le code asynchrone.</li>
+<li><strong>Les unions de C# 15</strong> prises en charge de bout en bout, du langage jusqu'à System.Text.Json, ASP.NET Core et OpenAPI.</li>
+<li><strong>La CLI en NativeAOT et le serveur MSBuild par défaut</strong> : des secondes gagnées des dizaines de fois par jour.</li>
+<li><strong>Les API <code>Process</code></strong> : enfin une façon simple et propre de lancer un programme et d'en lire la sortie.</li>
+<li><strong>Le rapport de plantage interne au processus</strong> sur Linux : précieux quand la machine qui plante est à l'autre bout du pays (ou de l'Atlantique).</li>
+</ol>
+<p>Je commencerai par une branche de test sur un service existant, pour mesurer runtime async, et par la recherche des conversions <code>double</code> → <code>decimal</code> dans le code.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/fr-fr/dotnet/core/whats-new/dotnet-11/overview">Nouveautés de .NET 11</a></li>
+<li><a href="https://learn.microsoft.com/fr-fr/dotnet/core/whats-new/dotnet-11/runtime">Nouveautés du runtime .NET 11</a></li>
+<li><a href="https://learn.microsoft.com/fr-fr/dotnet/core/whats-new/dotnet-11/libraries">Nouveautés des bibliothèques .NET 11</a></li>
+<li><a href="https://learn.microsoft.com/fr-fr/dotnet/core/whats-new/dotnet-11/sdk">Nouveautés du SDK .NET 11</a></li>
+<li><a href="https://learn.microsoft.com/fr-fr/aspnet/core/release-notes/aspnetcore-11">Nouveautés d'ASP.NET Core dans .NET 11</a></li>
+<li><a href="https://learn.microsoft.com/fr-fr/ef/core/what-is-new/ef-core-11.0/whatsnew">Nouveautés d'EF Core 11</a></li>
+</ul>
+				<div id="crdny">posté le 05/11/2026</div>
+				<div id="tags_wrapper">
+					<ul>
+						<li>.NET</li>
+						<li>.NET 11</li>
+						<li>C#</li>
+						<li>ASP.NET Core</li>
+						<li>EF Core</li>
+						<li>Runtime</li>
+						<li>Performance</li>
+					</ul>
+				</div>
+			</div>
+			<footer class="site-footer">
+			  <div class="site-footer__inner">
+			    <span>© 2026 Adrien Torris</span>
+			    <div class="icon-links">
+			      <a class="icon-link" href="https://www.linkedin.com/in/adrientorris/" aria-label="LinkedIn" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+			      <a class="icon-link" href="https://stackoverflow.com/users/4428633/adrientorris" aria-label="Stack Overflow" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14v7h15v-7"></path><path d="M7.5 17.5h8"></path><path d="M8 13.6l7.8 1.6"></path><path d="M9.3 9.7l7.2 3.4"></path><path d="M11.6 6.1l6.1 5"></path><path d="M15 3l4.5 6.6"></path></svg></a>
+			      <a class="icon-link" href="https://twitter.com/AdrienTorris" aria-label="Twitter" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+			      <a class="icon-link" href="https://github.com/AdrienTorris" aria-label="GitHub" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+			    </div>
+			  </div>
+			</footer>
+		</div>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.2/jquery.min.js" type="text/javascript"></script>
+		<script src="/wwwroot/js/Infra.js" type="text/javascript"></script>
+		<script type="text/javascript" src="/wwwroot/lib/highlight/highlight.pack.js"></script>
+		<script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+	</body>
+</html>
