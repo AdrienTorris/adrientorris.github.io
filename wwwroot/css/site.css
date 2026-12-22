@@ -702,6 +702,42 @@ a.lang-switch__item:hover { border-color: var(--accent); color: var(--accent); }
   background: var(--accent-soft);
   border-color: transparent;
 }
+.project__logo--image {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+}
+.project__tagline {
+  margin: 0;
+  font-size: clamp(19px, 2vw, 22px);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-strong);
+}
+.project__sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 12px;
+}
+.project__section {
+  padding: 14px 16px;
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  background: var(--surface-3);
+}
+.project__section-title {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-strong);
+}
+.project__section p { margin: 0; font-size: 15px; color: var(--text-soft); }
+.project__contact { display: flex; flex-direction: column; gap: 4px; }
+.project__contact p { margin: 0; color: var(--text-soft); }
+.project__contact a { font-weight: 600; text-underline-offset: 3px; }
 .project__name {
   margin: 0;
   font-size: 26px;
