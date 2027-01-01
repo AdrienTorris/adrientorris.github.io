@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="fr-FR" xml:lang="fr" xmlns="http://www.w3.org/1999/xhtml">
+	<head><meta charset="utf-8" /><script async src="https://www.googletagmanager.com/gtag/js?id=G-F924P8Y6HC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-F924P8Y6HC');
+</script><meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Rattle, Blood et les autres : des langages de programmation pensés pour l'IA</title>
+		<link rel="shortcut icon" href="/wwwroot/favicon.ico" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" /><meta name="language" content="fr" />
+		<meta name="keywords" content="IA,Langages de programmation,Rattle,Blood,Vérification formelle,Agents de code" />
+		<meta name="description" content="En décembre, coup sur coup, Anthropic a publié Rattle, un langage qui prouve que le code fait ce qu'il promet jusqu'au code machine, et l'équipe d'OpenCode a publié Blood, un langage livré avec ses instructions pour agents de code. Ce n'est pas un hasard : une nouvelle famille de langages apparaît, pensée pour un monde où l'IA écrit l'essentiel du code." />
+		<meta name="author" content="Adrien Torris" />
+		<meta name="robots" content="index,follow" />
+		<link rel="alternate" href="https://adrientorris.github.io/fr/ai/langages-de-programmation-penses-pour-l-ia.html" hreflang="fr" />
+		<link rel="alternate" href="https://adrientorris.github.io/ai/programming-languages-built-for-ai.html" hreflang="en" />
+		<script>try{if(localStorage.getItem('theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+		<link href="/wwwroot/css/site.css" rel="stylesheet" />
+		<script src="/wwwroot/js/site.js" defer></script>
+	</head>
+	<body>
+		<div id="main_ctn" class="post_ctn">
+			<a class="skip-link" href="#post_ctn">Aller au contenu</a>
+			<header class="site-header">
+			  <div class="site-header__inner">
+			    <a class="brand" href="/fr/">
+			      <span class="brand__mark" aria-hidden="true">&gt;_</span>
+			      <span><span class="brand__tilde">~/</span>adrien-torris</span>
+			    </a>
+			    <nav class="site-nav" aria-label="Navigation principale">
+			      <a class="site-nav__link" href="/fr/#articles">./articles</a>
+			      <a class="site-nav__link" href="/fr/cv.html">./cv</a>
+			      <a class="site-nav__link" href="/fr/side-projects.html">./side-projects</a>
+			      <div class="site-nav__tools">
+			        <div class="lang-switch">
+			          <span class="lang-switch__label" aria-hidden="true">lang:</span>
+			          <span class="lang-switch__item lang-switch__item--current" aria-current="true"><span class="visually-hidden">Langue actuelle : </span>fr</span>
+			          <a class="lang-switch__item" href="/ai/programming-languages-built-for-ai.html" lang="en" hreflang="en" title="Read in English">en</a>
+			        </div>
+			        <button class="theme-toggle" type="button" data-theme-toggle data-label-dark="Passer en mode sombre" data-label-light="Passer en mode clair" aria-label="Passer en mode sombre" title="Passer en mode sombre" aria-pressed="false">
+			          <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+			          <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon="sun"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M4.93 4.93l1.41 1.41"></path><path d="M17.66 17.66l1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="M6.34 17.66l-1.41 1.41"></path><path d="M19.07 4.93l-1.41 1.41"></path></svg>
+			        </button>
+			      </div>
+			    </nav>
+			  </div>
+			</header>
+			<div id="arianne_wrapper">
+				<ul>
+					<li><a href="https://adrientorris.github.io/fr/index.html" title="">Accueil</a></li>
+					<li>IA</li>
+					<li class="active"><a href="https://adrientorris.github.io/fr/ai/langages-de-programmation-penses-pour-l-ia.html" title="Rattle, Blood et les autres : des langages de programmation pensés pour l'IA">Rattle, Blood et les autres : des langages de programmation pensés pour l'IA</a></li>
+				</ul>
+			</div>
+			<div id="post_ctn" class="md_post">
+				<h1>Rattle, Blood et les autres : des langages de programmation pensés pour l'IA</h1>
+<p><em>En décembre, coup sur coup, Anthropic a publié Rattle, un langage qui prouve que le code fait ce qu'il promet jusqu'au code machine, et l'équipe d'OpenCode a publié Blood, un langage livré avec ses instructions pour agents de code. Ce n'est pas un hasard : une nouvelle famille de langages apparaît, pensée pour un monde où l'IA écrit l'essentiel du code.</em></p>
+<p>Pendant des décennies, on a conçu les langages pour les humains : lisibilité, expressivité, ergonomie. Depuis que les agents de code écrivent une part croissante du code, une autre question se pose : <strong>à quoi ressemblerait un langage conçu pour être écrit par une IA, et relu (ou vérifié) par un humain ?</strong></p>
+<p>Deux annonces de fin décembre 2026 donnent deux réponses très différentes à cette question. Je les présente ici, avec ce qu'elles disent de la tendance, et ce que j'en retiens pour mon propre travail.</p>
+<h2 id="rattle--prouver-ce-que-lia-a-écrit">Rattle : prouver ce que l'IA a écrit</h2>
+<p>Le 17 décembre, Anthropic a publié sur GitHub <a href="https://github.com/anthropics/rattle">Rattle</a>, sans billet de blog ni annonce officielle. Le README le présente comme « un langage de type Rust, à types dépendants », avec trois objectifs :</p>
+<ul>
+<li><strong>la correction</strong> : permettre la vérification de bout en bout de programmes généralistes, « jusqu'aux octets de l'exécutable qui tourne sur le processeur cible » ;</li>
+<li><strong>une compilation rapide</strong> : des builds de debug visés 10 fois plus rapides que Rust, et moins de 100 ms entre une modification et un binaire en mode incrémental ;</li>
+<li><strong>des binaires rapides</strong> : un langage aussi expressif que Rust, adapté à la programmation système, avec un backend optimisé et entièrement vérifié.</li>
+</ul>
+<p>Le lien avec l'IA est explicite. Le README l'écrit en toutes lettres : Anthropic considère la vérification formelle comme une technologie essentielle pour développer un logiciel correct et sûr « quand les LLM écrivent l'essentiel du code ». Le langage est conçu pour que des modèles de plus en plus capables aident à écrire les preuves de programmes de plus en plus complexes.</p>
+<p>Concrètement, une fonction porte des contrats (<code>requires</code>, <code>ensures</code>) écrits dans AnTT, le système de preuve livré avec le langage. Voici l'exemple du README : un accesseur sans vérification de bornes, parce que chaque appelant doit prouver que l'index est valide.</p>
+<pre><code class="nohighlight">#[total]
+pub fn at(&amp;self, index: usize) -&gt; &amp;T
+    requires { index &lt; length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &amp;*self.buffer.as_ptr().add(index) }
+}</code></pre>
+<p>Les contrats deviennent des obligations de preuve, puis le compilateur descend jusqu'à un exécutable x86 Linux via des backends vérifiés, chacun devant prouver qu'il préserve la sémantique du programme. Le dépôt contient le compilateur, le système de preuve AnTT, un modèle formel des processeurs x86 et des processus Linux, et des démonstrations ambitieuses. Le README cite par exemple un zlib vérifié, annoncé environ 1,5 fois plus rapide que libdeflate.</p>
+<p>Il faut aussi lire les avertissements, qui sont nombreux :</p>
+<ul>
+<li>c'est une <strong>preview de recherche</strong>, « non maintenue et qui n'accepte pas de contributions » ;</li>
+<li>le code n'est pas audité, et Rattle comme AnTT ont « des failles connues » : à ne pas utiliser en production ;</li>
+<li>seule la plateforme x86-64 Linux sans glibc est prise en charge ;</li>
+<li>la chaîne de preuve s'arrête à un modèle du processeur et du noyau qui est testé, pas prouvé, face au vrai matériel.</li>
+</ul>
+<p>Rattle n'est donc pas un outil pour demain matin. C'est une prise de position : si l'IA écrit le code, la confiance doit venir de la preuve, pas de la relecture.</p>
+<h2 id="blood--un-langage-pour-travailler-avec-ses-agents">Blood : un langage pour travailler avec ses agents</h2>
+<p>Cinq jours plus tard, le 22 décembre, Anomaly, l'entreprise derrière l'agent de code OpenCode, a publié <a href="https://github.com/anomalyco/blood">Blood</a> sous licence MIT. L'ambiance est toute autre : le README le présente comme « un langage stupidement rapide pour construire n'importe quoi », généraliste, compilé en natif et en WebAssembly.</p>
+<p>Blood ne se revendique pas, dans son README, comme un langage « pour l'IA ». Mais tout y est pensé pour travailler avec des agents. Plutôt que de l'installer à la main, le README propose même de coller une consigne dans son agent de code pour qu'il installe Blood et lise sa <em>skill</em>. Le dépôt contient un dossier d'« instructions pour les agents de code », avec un tableau « écrivez ceci / pas cela » et des règles pour réussir du premier coup.</p>
+<p>Côté langage, on retrouve plusieurs choix qui aident autant un agent qu'un humain :</p>
+<ul>
+<li><strong>un retour ultra-rapide</strong> : <code>blood check</code> réutilise les résultats précédents et <code>blood test</code> saute les tests dont le résultat ne peut pas avoir changé. Sur les 3,6 millions de lignes de Blood lui-même, vérifier une modification d'une ligne prend environ 0,2 seconde, selon le README ;</li>
+<li><strong>des dépendances explicites</strong> : les fonctions déclarent les services qu'elles utilisent, comme le système de fichiers ou l'horloge, pour que les tests puissent les remplacer ;</li>
+<li><strong>la mémoire vérifiée à la compilation</strong>, sans ramasse-miettes ni paramètres de durée de vie ;</li>
+<li><strong>la concurrence structurée</strong> et des tests déterministes ;</li>
+<li><strong>un seul outil</strong>, <code>blood</code>, qui compile, vérifie, teste, mesure, gère les paquets et fournit un serveur de langage, avec une sortie JSON.</li>
+</ul>
+<p>L'exemple du README montre bien l'idée : un test de concurrence rendu déterministe en fournissant une implémentation simulée des tâches.</p>
+<pre><code class="nohighlight">test &quot;the faster replica responds first&quot; {
+    provide { std.tasks.Tasks.Deterministic } {
+        let source = race {
+            { std.tasks.sleep(std.time.millis(40))?; &quot;primary&quot; },
+            { std.tasks.sleep(std.time.millis(10))?; &quot;replica&quot; },
+        }
+        assert source == &quot;replica&quot;
+    }
+}</code></pre>
+<p>Blood est en pré-alpha, sans compatibilité garantie avant la version 1.0, et n'accepte pas de pull requests externes.</p>
+<h2 id="trois-façons-de-penser-un-langage--pour-lia-">Trois façons de penser un langage « pour l'IA »</h2>
+<p>Rattle et Blood ne sont pas seuls. En regardant ce qui s'est publié ces dernières années, je distingue trois familles.</p>
+<p><strong>1. Des langages pour programmer les LLM.</strong> L'IA est un composant qu'on appelle, et le langage structure cet appel : requêtes, sorties typées, orchestration. C'est le terrain de projets comme <a href="https://lmql.ai">LMQL</a>, <a href="https://github.com/BoundaryML/baml">BAML</a> ou, côté recherche, Pel (<a href="https://arxiv.org/abs/2505.13453">arXiv 2505.13453</a>), un langage pensé pour orchestrer des agents avec une grammaire minimale.</p>
+<p><strong>2. Des langages pensés pour être écrits par des agents.</strong> L'IA est l'auteur, et le langage est optimisé pour qu'elle produise du code correct du premier coup et le vérifie vite. C'est la famille de Blood, et d'une série de projets plus expérimentaux (l'annuaire agentlanguages.dev en recense plusieurs) ou de recherche, comme Quasar (<a href="https://arxiv.org/abs/2506.12202">arXiv 2506.12202</a>). Leurs idées reviennent souvent : une seule façon canonique d'écrire chaque chose, des diagnostics lisibles par une machine, des effets explicites, des tests rapides et déterministes.</p>
+<p><strong>3. Des langages pour vérifier ce que l'IA écrit.</strong> L'IA produit le code et les preuves, et le compilateur refuse tout ce qui n'est pas prouvé. C'est la voie de Rattle.</p>
+<p>Les deux dernières familles partagent un point intéressant : <strong>toutes deux livrent de la documentation écrite pour les agents</strong>. Rattle fournit deux <em>skills</em> au format Agent Skills pour travailler avec un modèle d'IA ; Blood fournit la sienne. La documentation d'un langage s'adresse désormais à deux publics.</p>
+<h2 id="le-paradoxe-des-données-dentraînement">Le paradoxe des données d'entraînement</h2>
+<p>Il y a une objection évidente : les LLM sont bons dans les langages qu'ils ont beaucoup vus (Python, TypeScript, C#, Java), et un langage tout neuf n'a, par définition, aucun historique dans leurs données d'entraînement. Pourquoi un agent serait-il meilleur en Blood qu'en Rust ?</p>
+<p>Les réponses de ces projets sont instructives :</p>
+<ul>
+<li><strong>compenser par le contexte</strong> : une <em>skill</em> bien écrite, quelques règles et des idiomes explicites, chargés au moment où l'agent en a besoin ;</li>
+<li><strong>compenser par le retour</strong> : si le compilateur répond en 0,2 seconde avec un diagnostic précis, l'agent corrige ses erreurs très vite, même sans expérience préalable du langage ;</li>
+<li><strong>compenser par la vérification</strong> : avec Rattle, peu importe que le modèle connaisse mal le langage, puisque le code qui ne prouve pas ses contrats ne compile pas.</li>
+</ul>
+<p>Autrement dit, ces langages parient moins sur ce que le modèle <em>sait</em> que sur la qualité de la <strong>boucle de rétroaction</strong> qui l'entoure. C'est exactement ce que j'observe au quotidien avec Claude Code.</p>
+<h2 id="ce-que-jen-retiens">Ce que j'en retiens</h2>
+<p>Je ne vais pas réécrire Maestro en Blood, ni prouver mes agents MQTT en Rattle : l'un est en pré-alpha, l'autre est une preview de recherche non maintenue. Mais les deux disent quelque chose d'important sur la façon de développer avec des agents, et une bonne partie s'applique déjà en .NET.</p>
+<ul>
+<li><strong>La vérification devient le centre de gravité.</strong> C'est l'idée de mon <a href="https://adrientorris.github.io/fr/ai/usine-logicielle-claude.html">usine logicielle</a> : un agent qui construit, un autre qui vérifie, et le droit d'échouer. Rattle pousse cette logique jusqu'au bout en intégrant la preuve au langage. En attendant, des tests solides et des critères d'acceptation vérifiables sont notre version artisanale de <code>requires</code> et <code>ensures</code>.</li>
+<li><strong>La vitesse de la boucle compte autant que le modèle.</strong> Un agent qui attend deux minutes chaque build travaille mal. Le serveur MSBuild activé par défaut et la CLI en NativeAOT de .NET 11 vont dans ce sens.</li>
+<li><strong>Les dépendances explicites rendent le code testable par une machine.</strong> Les « services » de Blood, c'est ce que l'injection de dépendances et <code>TimeProvider</code> nous apportent déjà. Un agent écrit de bien meilleurs tests quand l'horloge et le système de fichiers sont injectables.</li>
+<li><strong>La documentation pour agents est un livrable.</strong> Une <em>skill</em> à jour vaut mieux qu'un wiki que personne ne lit, humain ou machine.</li>
+</ul>
+<p>Est-ce que ces langages vont percer ? Probablement pas tous, et sans doute pas sous leur forme actuelle. Mais comme Rust a fait entrer la sûreté mémoire dans les attentes de tous les langages, je parie que leurs idées, les contrats vérifiés, les boucles de rétroaction instantanées et la documentation pour agents, finiront dans les langages que nous utilisons déjà.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://github.com/anthropics/rattle">anthropics/rattle</a> : README de Rattle (Anthropic)</li>
+<li><a href="https://github.com/anomalyco/blood">anomalyco/blood</a> : README de Blood (Anomaly), et <a href="https://blood-lang.org">blood-lang.org</a></li>
+<li><a href="https://arxiv.org/abs/2505.13453">Pel, A Programming Language for Orchestrating AI Agents</a>, arXiv</li>
+<li><a href="https://arxiv.org/abs/2506.12202">Quasar: A Programming Language Specialized for LLM Code Actions</a>, arXiv</li>
+</ul>
+				<div id="crdny">posté le 01/01/2027</div>
+				<div id="tags_wrapper">
+					<ul>
+						<li>IA</li>
+						<li>Langages de programmation</li>
+						<li>Rattle</li>
+						<li>Blood</li>
+						<li>Vérification formelle</li>
+						<li>Agents de code</li>
+					</ul>
+				</div>
+			</div>
+			<footer class="site-footer">
+			  <div class="site-footer__inner">
+			    <span>© 2026 Adrien Torris</span>
+			    <div class="icon-links">
+			      <a class="icon-link" href="https://www.linkedin.com/in/adrientorris/" aria-label="LinkedIn" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+			      <a class="icon-link" href="https://stackoverflow.com/users/4428633/adrientorris" aria-label="Stack Overflow" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14v7h15v-7"></path><path d="M7.5 17.5h8"></path><path d="M8 13.6l7.8 1.6"></path><path d="M9.3 9.7l7.2 3.4"></path><path d="M11.6 6.1l6.1 5"></path><path d="M15 3l4.5 6.6"></path></svg></a>
+			      <a class="icon-link" href="https://twitter.com/AdrienTorris" aria-label="Twitter" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg></a>
+			      <a class="icon-link" href="https://github.com/AdrienTorris" aria-label="GitHub" rel="me"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></a>
+			    </div>
+			  </div>
+			</footer>
+		</div>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.6.2/jquery.min.js" type="text/javascript"></script>
+		<script src="/wwwroot/js/Infra.js" type="text/javascript"></script>
+		<script type="text/javascript" src="/wwwroot/lib/highlight/highlight.pack.js"></script>
+		<script type="text/javascript">hljs.initHighlightingOnLoad();</script>
+	</body>
+</html>
